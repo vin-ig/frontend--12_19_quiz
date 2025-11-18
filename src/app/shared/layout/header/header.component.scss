@@ -1,0 +1,36 @@
+.header {
+    padding: 42px 0 40px;
+    border-bottom: 1px solid #DCDCF3;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .logo {
+            max-width: 226px;
+            img {
+                width: 100%;
+            }
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+
+            .profile-image {
+                margin-right: 5px;
+            }
+
+            .profile-user {
+                font-size: 18px;
+                line-height: 1;
+            }
+
+            .profile-logout {
+                font-size: 12px;
+                line-height: 1;
+            }
+        }
+    }
+}

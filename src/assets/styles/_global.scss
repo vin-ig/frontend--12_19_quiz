@@ -1,0 +1,126 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: "Museo Sans Cyrl", sans-serif;
+    color: #333333;
+}
+
+a {
+    color: #6933DC;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.common-title {
+    font-family: "Museo Sans Cyrl Bold", sans-serif;
+    font-size: 48px;
+    line-height: 1.2;
+
+    span {
+        color: #6933DC;
+    }
+}
+
+
+.big-title {
+    font-family: "Museo Sans Cyrl Bold", sans-serif;
+    font-size: 54px;
+    line-height: 1.2;
+
+    span {
+        color: #6933DC;
+    }
+}
+
+.button {
+    padding: 14px 35px;
+    background: #6933DC;
+    border-radius: 6px;
+    font-size: 17px;
+    line-height: 20px;
+    color: #FFFFFF;
+    border: 0;
+    cursor: pointer;
+    transition: 0.4s;
+    text-decoration: none;
+
+    &a {
+        display: inline-block;
+    }
+
+    &:hover {
+        background: #32098a;
+    }
+
+    &:disabled {
+        background: #e2dfe7;
+        cursor: not-allowed;
+    }
+
+    &.button-transparent {
+        background: transparent;
+        color: #6933DC;
+        border: 1px solid #6933DC;
+
+        &:hover {
+            background: #6933DC;
+            color: white;
+        }
+
+        &:disabled {
+            background: transparent;
+            color: #e2dfe7;
+            border: 1px solid #e2dfe7;
+        }
+    }
+}
+
+
+.right-arrow-link {
+    display: flex;
+    justify-content: flex-end;
+
+    a {
+        font-size: 17px;
+        line-height: 20px;
+        color: #6933DC;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        stroke: #6933DC;
+
+        svg {
+            margin-left: 5px;
+        }
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &.disabled {
+            cursor: not-allowed;
+            color: #DCDCF3;
+            stroke: #DCDCF3;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+.pre-title {
+    font-size: 20px;
+    line-height: 24px;
+    color: #DCDCF3;
+}
+
+span.contrast-color {
+    color: #6933DC;
+}
