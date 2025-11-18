@@ -8,9 +8,9 @@ const routes: Routes = [
         path: '',
         component: LayoutComponent,
         children: [
-            {path: '', component: MainComponent}
+            {path: '', component: MainComponent},
+            {path: '', loadChildren: () => import('./views/user/user.module').then(m => m.UserModule)},
         ],
-        // loadChildren: () => import('./').then(m => m...)
     }
 ];
 
