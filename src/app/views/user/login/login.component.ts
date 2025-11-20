@@ -30,7 +30,7 @@ export class LoginComponent implements OnInit {
         private authService: AuthService,
         private router: Router,
         private _snackBar: MatSnackBar,
-        ) {
+    ) {
     }
 
     ngOnInit(): void {
@@ -41,18 +41,23 @@ export class LoginComponent implements OnInit {
             return
         }
 
-        this.authService.login(this.email.value, this.password.value).subscribe({
+        this._login(this.email.value, this.password.value)
+    }
+
+    _login(email: string, password: string): void {
+        // В оригинале этой функции нет, а идет дублирование кода в signup()
+        this.authService.login(email, password).subscribe({
             next: (result: LoginResponseType) => {
                 if (result.error || !result.accessToken || !result.refreshToken || !result.fullName || !result.userId) {
                     this._snackBar.open('Ошибка авторизации', 'Закрыть')
-                    throw new Error(result.message ? result.message: 'Error with data on login')
+                    throw new Error(result.message ? result.message : 'Error with data on login')
                 }
-                this.authService.setUserInfo({
-                    fullName: result.fullName,
-                    userId: result.userId,
-                    email: this.email!.value!,
-                })
-                this.authService.setTokens(result.accessToken, result.refreshToken)
+                // this.authService.setUserInfo({
+                //     fullName: result.fullName,
+                //     userId: result.userId,
+                //     email: this.email!.value!,
+                // })
+                // this.authService.setTokens(result.accessToken, result.refreshToken)
                 this.router.navigate(['/choice'])
             },
             error: (error: HttpErrorResponse) => {
