@@ -1,31 +1,31 @@
-<section class="form">
+<section class="form" [formGroup]="signupForm">
     <div class="container">
         <div class="form-content">
             <h1 class="common-title form-title">Регистрация</h1>
             <div class="form-details">
-                <div class="form-group">
-                    <input type="text" class="form-input" id="name" required>
+                <div class="form-group" [ngStyle]="{'border-color': name?.invalid && (name?.dirty || name?.touched) ? 'red' : ''}">
+                    <input type="text" class="form-input" id="name" formControlName="name">
                     <label for="name" class="form-label">Имя</label>
                 </div>
-                <div class="form-group">
-                    <input type="text" class="form-input" id="last-name" required>
+                <div class="form-group" [ngStyle]="{'border-color': lastName?.invalid && (lastName?.dirty || lastName?.touched) ? 'red' : ''}">
+                    <input type="text" class="form-input" id="last-name" formControlName="lastName">
                     <label for="last-name" class="form-label">Фамилия</label>
                 </div>
-                <div class="form-group">
-                    <input type="text" class="form-input" id="email" required>
+                <div class="form-group" [ngStyle]="{'border-color': email?.invalid && (email?.dirty || email?.touched) ? 'red' : ''}">
+                    <input type="text" class="form-input" id="email" formControlName="email">
                     <label for="email" class="form-label">Электронная почта</label>
                 </div>
-                <div class="form-group">
-                    <input type="password" class="form-input" id="password" required>
+                <div class="form-group" [ngStyle]="{'border-color': password?.invalid && (password?.dirty || password?.touched) ? 'red' : ''}">
+                    <input type="password" class="form-input" id="password" formControlName="password">
                     <label for="password" class="form-label">Пароль</label>
                 </div>
                 <div class="form-agree">
-                    <input type="checkbox" id="agree" required>
+                    <input type="checkbox" id="agree" formControlName="agree" required>
                     <label for="agree">Я ознакомлен <a href="#">с правилами сайта</a></label>
                 </div>
             </div>
             <div class="form-button">
-                <button class="button" id="process" disabled>Перейти к выбору теста</button>
+                <button class="button" id="process" [disabled]="signupForm.invalid">Перейти к выбору теста</button>
             </div>
             <div class="form-link">Уже зарегистрирован? <a routerLink="/login">Войти</a></div>
         </div>
