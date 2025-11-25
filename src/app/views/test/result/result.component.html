@@ -1,1 +1,17 @@
-<p>result works!</p>
+<section class="result">
+    <div class="container">
+        <div class="result-image">
+            <img src="assets/images/question-marks.png" alt="Знаки вопросов">
+        </div>
+        <div class="big-title result-title">Ура! Ты прошел тест! <span>Твой результат:</span></div>
+        <div class="result-score" id="result">{{ result }}</div>
+        <div class="right-arrow-link">
+            <a href="javascript:void(0)" id="correct-answers">Посмотреть правильные ответы
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="none" stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2" d="m8 4l8 8l-8 8"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>

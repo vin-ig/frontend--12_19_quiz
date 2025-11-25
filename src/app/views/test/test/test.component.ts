@@ -50,7 +50,6 @@ export class TestComponent implements OnInit {
     }
 
     startQuiz(): void {
-    /*
         this.interval = window.setInterval(() => {
             this.timerSeconds--
             if (this.timerSeconds === 0) {
@@ -58,7 +57,6 @@ export class TestComponent implements OnInit {
                 this.complete()
             }
         }, 1000)
-    */
     }
 
     move(action: ActionTestType) {
